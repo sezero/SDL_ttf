@@ -41,6 +41,12 @@ jobs:
           ${{ matrix.platform.msys-env }}-perl
           ${{ matrix.platform.msys-env }}-pkg-config
           ${{ matrix.platform.msys-env }}-zlib
+    - uses: actions/checkout@v4
+      with:
+        submodules: recursive
+    - name: Set up Ninja
+      if: ${{ !contains(matrix.platform.shell, 'msys2') }}
+      uses: ./.github/actions/setup-ninja
     - name: Set up SDL
       id: sdl
       uses: libsdl-org/setup-sdl@main
@@ -68,12 +74,6 @@ jobs:
           libharfbuzz-dev \
           pkg-config \
           ${NULL+}
-    - uses: actions/checkout@v4
-      with:
-        submodules: recursive
-    - name: Set up Ninja
-      if: ${{ !contains(matrix.platform.shell, 'msys2') }}
-      uses: ./.github/actions/setup-ninja
 
     - name: Check that versioning is consistent
       # We only need to run this once: arbitrarily use the Linux build

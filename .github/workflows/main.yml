@@ -29,7 +29,7 @@ jobs:
         arch: x64
     - name: Set up Ninja
       if: ${{ !contains(matrix.platform.shell, 'msys2') }}
-      uses: aseprite/get-ninja@main
+      uses: ./.github/actions/setup-ninja
     - name: Set up MSYS2
       if: ${{ matrix.platform.shell == 'msys2 {0}' }}
       uses: msys2/setup-msys2@v2
